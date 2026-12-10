@@ -1,0 +1,104 @@
+/* ~/.config/waybar/style.css
+ *
+ * Classic swaybar look (bordered workspace buttons, flat dark bar)
+ * with a Tokyo Night inspired palette. Change colours in one place below.
+ */
+
+@define-color bg        #1a1b26;
+@define-color bg-alt    #24283b;
+@define-color fg        #c0caf5;
+@define-color dim       #565f89;
+@define-color accent    #7aa2f7;
+@define-color urgent    #f7768e;
+@define-color warn      #e0af68;
+@define-color good      #9ece6a;
+@define-color cyan      #7dcfff;
+@define-color purple    #bb9af7;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", monospace;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: @bg;
+    color: @fg;
+    border-bottom: 2px solid @bg-alt;
+}
+
+tooltip {
+    background: @bg-alt;
+    border: 1px solid @accent;
+}
+tooltip label { color: @fg; }
+
+/* ---------- Workspaces (classic sway buttons) ---------- */
+#workspaces button {
+    padding: 0 10px;
+    margin: 3px 2px;
+    color: @dim;
+    background: transparent;
+    border: 1px solid @bg-alt;
+}
+#workspaces button:hover {
+    background: @bg-alt;
+    color: @fg;
+}
+#workspaces button.focused {
+    background: @accent;
+    color: @bg;
+    border-color: @accent;
+    font-weight: bold;
+}
+#workspaces button.urgent {
+    background: @urgent;
+    color: @bg;
+    border-color: @urgent;
+}
+
+#mode {
+    background: @urgent;
+    color: @bg;
+    padding: 0 10px;
+    margin: 3px 2px;
+    font-weight: bold;
+}
+
+#window { color: @dim; padding: 0 10px; }
+
+/* ---------- Clock ---------- */
+#clock { color: @fg; font-weight: bold; padding: 0 10px; }
+
+/* ---------- Right side modules ---------- */
+#idle_inhibitor, #language, #disk, #cpu, #memory, #temperature,
+#backlight, #pulseaudio, #network, #bluetooth, #battery, #tray {
+    padding: 0 10px;
+    margin: 3px 0;
+}
+
+#idle_inhibitor            { color: @dim; }
+#idle_inhibitor.activated  { color: @warn; }
+#language                  { color: @purple; }
+#disk                      { color: @dim; }
+#cpu                       { color: @cyan; }
+#memory                    { color: @purple; }
+#temperature               { color: @warn; }
+#temperature.critical      { color: @urgent; }
+#backlight                 { color: @warn; }
+#pulseaudio                { color: @accent; }
+#pulseaudio.muted          { color: @dim; }
+#network                   { color: @good; }
+#network.disconnected      { color: @urgent; }
+#bluetooth                 { color: @accent; }
+#bluetooth.disabled        { color: @dim; }
+#battery                   { color: @good; }
+#battery.charging,
+#battery.plugged           { color: @cyan; }
+#battery.warning:not(.charging)  { color: @warn; }
+#battery.critical:not(.charging) { color: @urgent; }
+
+#tray > .passive         { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
